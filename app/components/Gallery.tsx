@@ -2,43 +2,28 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { SectionLabel } from "./ui";
-
-type Item = { id: string; title: string; cat: string; tall?: boolean };
-
-const items: Item[] = [
-  { id: "1460925895917-afdab827c52f", title: "FinPulse Analytics Platform", cat: "Data & AI", tall: true },
-  { id: "1550751827-4bd374c3f58b", title: "Zero-Trust Rollout for HealthCo", cat: "Security" },
-  { id: "1488590528505-98d2b5aba04b", title: "Retail Commerce Rebuild", cat: "Software" },
-  { id: "1518770660439-4636190af475", title: "IoT Edge Network", cat: "Cloud", tall: true },
-  { id: "1551434678-e076c223a692", title: "Agile Team Augmentation", cat: "Software" },
-  { id: "1504384308090-c894fdcc538d", title: "Hybrid Cloud Migration", cat: "Cloud" },
-  { id: "1488590528505-98d2b5aba04b", title: "Retail Commerce Rebuild", cat: "Software" },
-
-];
-
-const cats = ["All", "Cloud", "Software", "Security", ];
-
-const src = (id: string, w: number) => `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`;
+import { site, type GalleryItem } from "@/data";
 
 export default function Gallery() {
+  const data = site.gallery;
   const [cat, setCat] = useState("All");
   const [open, setOpen] = useState<number | null>(null);
-  const shown = items.filter((i) => cat === "All" || i.cat === cat);
+  const shown = data.items.filter((i) => cat === "All" || i.category === cat);
 
   return (
     <section id="gallery" className="bg-mist py-24 text-slate-900 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <SectionLabel light>Gallery</SectionLabel>
+            <SectionLabel light>{data.badge}</SectionLabel>
             <h2 className="font-display text-4xl font-bold tracking-tight text-navy sm:text-5xl">
-              Work we’re <span className="text-brand">proud of</span>
+              {data.titlePrefix} <span className="text-brand">{data.titleHighlight}</span>
             </h2>
           </div>
           <div className="flex flex-wrap gap-2" role="tablist">
-            {cats.map((c) => (
+            {data.categories.map((c) => (
               <button
                 key={c}
                 type="button"
@@ -68,7 +53,7 @@ export default function Gallery() {
                 className="absolute inset-0 z-10 cursor-zoom-in rounded-3xl focus-visible:ring-4 focus-visible:ring-brand focus-visible:outline-none"
               />
               <Image
-                src={src(it.id, 900)}
+                src={it.image}
                 alt={it.title}
                 fill
                 sizes="(min-width:1024px) 400px, (min-width:640px) 50vw, 100vw"
@@ -77,7 +62,7 @@ export default function Gallery() {
               <div className="absolute inset-0 bg-gradient-to-t from-navy/90 via-navy/10 to-transparent opacity-80 transition group-hover:opacity-100" />
               <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6">
                 <div>
-                  <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white backdrop-blur">{it.cat}</span>
+                  <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-medium text-white backdrop-blur">{it.category}</span>
                   <p className="mt-3 font-display text-lg font-semibold text-white">{it.title}</p>
                 </div>
                 
@@ -98,7 +83,7 @@ function Lightbox({
   onChange,
   onClose,
 }: {
-  items: Item[];
+  items: GalleryItem[];
   index: number;
   onChange: (i: number) => void;
   onClose: () => void;
@@ -180,7 +165,7 @@ function Lightbox({
           onClick={(e) => e.stopPropagation()}
           className="relative h-full max-h-[78vh] w-full max-w-5xl animate-[fade-up_0.35s_ease-out_both] overflow-hidden rounded-2xl"
         >
-          <Image src={src(it.id, 1600)} alt={it.title} fill sizes="(min-width:1024px) 1024px, 100vw" className="object-contain" priority />
+          <Image src={it.image} alt={it.title} fill sizes="(min-width:1024px) 1024px, 100vw" className="object-contain" priority />
         </div>
 
         {n > 1 && (

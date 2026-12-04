@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
+import { site } from "@/data";
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <a href="#home" className={`flex items-center gap-2.5 ${className}`} aria-label="Nexus IT Solutions home">
+    <a href={site.brand.href} className={`flex items-center gap-2.5 ${className}`} aria-label={`${site.brand.name} ${site.brand.tagline} home`}>
       <svg viewBox="0 0 40 40" className="h-9 w-9" aria-hidden>
         <defs>
           <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
@@ -14,8 +15,8 @@ export function Logo({ className = "" }: { className?: string }) {
         <path d="M12 28V12l16 16V12" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       <span className="whitespace-nowrap font-display text-xl font-extrabold tracking-tight text-white">
-        NEXUS
-        <span className="ml-2 hidden text-sm font-normal sm:inline tracking-[0.18em] text-slate-400">IT SOLUTIONS</span>
+        {site.brand.name}
+        <span className="ml-2 hidden text-sm font-normal sm:inline tracking-[0.18em] text-slate-400">{site.brand.tagline}</span>
       </span>
     </a>
   );

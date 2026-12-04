@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { site } from "@/data";
 
 const nodes: [number, number][] = [
   [60, 120], [180, 60], [260, 190], [120, 260], [330, 90], [400, 230], [220, 330],
@@ -8,8 +9,6 @@ const edges: [number, number][] = [
   [0, 1], [1, 2], [0, 3], [2, 3], [1, 4], [4, 5], [2, 5], [3, 6], [2, 6],
   [7, 8], [8, 9], [7, 10], [9, 10], [10, 11], [9, 11], [10, 12], [12, 13], [11, 13],
 ];
-
-const brands = ["AWS Partner", "Microsoft Azure", "Google Cloud", "Kubernetes", "Cisco", "VMware", "Salesforce", "Oracle"];
 
 function FlowLines() {
   return (
@@ -69,10 +68,13 @@ function FlowLines() {
 }
 
 export default function Hero() {
+  const data = site.hero;
+  const brands = data.brands;
+
   return (
     <section id="home" className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink">
       <Image
-        src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=2000&q=75"
+        src={data.bgImage}
         alt=""
         fill
         priority
@@ -88,24 +90,24 @@ export default function Hero() {
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-5 pt-32 pb-16 text-center">
         <div className="animate-rise mb-7 inline-flex items-center gap-2 rounded-full border border-brand-2/30 bg-brand/10 px-4 py-1.5 text-xs font-medium tracking-wide text-cyan backdrop-blur">
           <span className="h-2 w-2 rounded-full bg-cyan shadow-[0_0_10px] shadow-cyan" />
-          Trusted IT partner for 150+ growing companies
+          {data.badge}
         </div>
 
         <h1
           className="animate-rise font-display text-5xl leading-[1.05] font-extrabold tracking-tight text-white [text-shadow:0_6px_40px_rgba(0,0,0,0.6)] sm:text-7xl lg:text-[5.6rem]"
           style={{ animationDelay: "0.1s" }}
         >
-          Next-Gen IT &amp;
+          {data.titlePrefix}
           <br />
-          <span className="text-gradient">Cloud Solutions</span>
+          <span className="text-gradient">{data.titleHighlight}</span>
         </h1>
 
        
         <div className="pointer-events-none absolute left-[6%] top-[38%] hidden animate-float rounded-2xl border border-white/10 bg-ink-2/70 p-4 text-left backdrop-blur-xl xl:block">
-          <p className="text-xs text-slate-400">System uptime</p>
-          <p className="font-display text-2xl font-bold text-white">99.99%</p>
+          <p className="text-xs text-slate-400">{data.uptimeCard.label}</p>
+          <p className="font-display text-2xl font-bold text-white">{data.uptimeCard.value}</p>
           <div className="mt-2 flex h-8 items-end gap-1">
-            {[40, 65, 50, 80, 70, 95, 85].map((h, i) => (
+            {data.uptimeCard.bars.map((h, i) => (
               <span key={i} className="w-2 rounded-sm bg-gradient-to-t from-brand to-cyan" style={{ height: `${h}%` }} />
             ))}
           </div>
@@ -121,8 +123,8 @@ export default function Hero() {
               </svg>
             </span>
             <div>
-              <p className="text-sm font-semibold text-white">Deployment live</p>
-              <p className="text-xs text-slate-400">eu-west · 42ms latency</p>
+              <p className="text-sm font-semibold text-white">{data.statusCard.title}</p>
+              <p className="text-xs text-slate-400">{data.statusCard.subtitle}</p>
             </div>
           </div>
         </div>

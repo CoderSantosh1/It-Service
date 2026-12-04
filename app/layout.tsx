@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Sora, Great_Vibes } from "next/font/google";
 import "./globals.css";
+import { site } from "@/data";
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -20,9 +21,8 @@ const script = Great_Vibes({
 });
 
 export const metadata: Metadata = {
-  title: "Nexus IT Solutions | Next-Gen IT & Cloud Solutions",
-  description:
-    "Nexus IT Solutions builds cloud infrastructure, custom software, cybersecurity and managed IT for ambitious businesses.",
+  title: site.brand.siteTitle,
+  description: site.brand.siteDescription,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,39 +1,29 @@
 import Image from "next/image";
 import { SectionLabel } from "./ui";
-
-const features = [
-  { title: "Senior-only engineers", text: "Every project is led by engineers with 8+ years of hands-on experience." },
-  { title: "Security by default", text: "Threat modelling, code scanning and audits are part of every sprint." },
-  { title: "Predictable delivery", text: "Two-week sprints, live dashboards and demos — no surprises." },
-  { title: "Support that answers", text: "15-minute response SLA for critical incidents, day or night." },
-];
-
-const skills = [
-  { label: "Cloud Migration", value: 96 },
-  { label: "Application Development", value: 92 },
-  { label: "Security & Compliance", value: 88 },
-];
+import { site } from "@/data";
 
 export default function WhyChoose() {
+  const data = site.whyChoose;
+
   return (
     <section id="why" className="relative bg-ink-2 py-24 lg:py-32">
       <div className="grid-bg absolute inset-0 opacity-60" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-5 lg:grid-cols-[1.05fr_1fr] lg:px-8">
         <div>
-          <SectionLabel>Why Choose Us</SectionLabel>
+          <SectionLabel>{data.badge}</SectionLabel>
           <h2 className="font-display text-4xl leading-tight font-bold tracking-tight text-white sm:text-5xl">
-            A technology partner that <span className="text-gradient">owns the outcome</span>
+            {data.titlePrefix} <span className="text-gradient">{data.titleHighlight}</span>
           </h2>
           <p className="mt-6 max-w-xl text-lg text-slate-400">
-            We don’t just hand over code. We measure success by your uptime, your release speed and your growth.
+            {data.description}
           </p>
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2">
-            {features.map((f, i) => (
-              <div key={f.title} className="rounded-2xl border border-white/8 bg-ink/60 p-6 backdrop-blur transition hover:border-cyan/40">
+            {data.features.map((f, i) => (
+              <div key={f.id} className="rounded-2xl border border-white/8 bg-ink/60 p-6 backdrop-blur transition hover:border-cyan/40">
                 <span className="font-display text-sm font-bold text-cyan">0{i + 1}.</span>
                 <h3 className="mt-2 font-display text-lg font-semibold text-white">{f.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-400">{f.text}</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-400">{f.description}</p>
               </div>
             ))}
           </div>
@@ -42,8 +32,8 @@ export default function WhyChoose() {
         <div className="relative">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] border border-white/10">
             <Image
-              src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1000&q=75&auto=format&fit=crop"
-              alt="Data center server racks"
+              src={data.image.src}
+              alt={data.image.alt}
               fill
               sizes="(min-width:1024px) 520px, 100vw"
               className="object-cover"
@@ -52,8 +42,8 @@ export default function WhyChoose() {
           </div>
 
           <div className="absolute inset-x-5 bottom-5 rounded-3xl border border-white/10 bg-ink/80 p-6 backdrop-blur-xl sm:inset-x-8 sm:bottom-8">
-            {skills.map((s) => (
-              <div key={s.label} className="mb-5 last:mb-0">
+            {data.skills.map((s) => (
+              <div key={s.id} className="mb-5 last:mb-0">
                 <div className="mb-2 flex justify-between text-sm">
                   <span className="font-medium text-white">{s.label}</span>
                   <span className="text-cyan">{s.value}%</span>
@@ -66,8 +56,8 @@ export default function WhyChoose() {
           </div>
 
           <div className="absolute -top-6 -left-6 hidden rounded-2xl bg-brand p-5 text-white shadow-2xl shadow-brand/40 sm:block">
-            <p className="font-display text-4xl font-bold">12+</p>
-            <p className="text-sm text-white/80">Years of excellence</p>
+            <p className="font-display text-4xl font-bold">{data.experience.value}</p>
+            <p className="text-sm text-white/80">{data.experience.label}</p>
           </div>
         </div>
       </div>

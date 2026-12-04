@@ -2,15 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { Logo } from "./ui";
+import { site } from "@/data";
 
-const links = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About Us" },
-  { id: "services", label: "Services" },
-  { id: "why", label: "Why Choose Us" },
-  { id: "gallery", label: "Gallery" },
-  { id: "contact", label: "Contact Us" },
-];
+// The section id each menu item scrolls to, taken from its "#id" href.
+const links = site.header.navItems.map((n) => ({ key: n.id, id: n.href.replace(/^#/, ""), label: n.label }));
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -47,9 +42,9 @@ export default function Navbar() {
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 lg:px-8">
         <Logo />
 
-        <ul className="hidden items-center gap-8 xl:flex">
+        <ul className="hidden items-center gap-6 xl:flex 2xl:gap-8">
           {links.map((l) => (
-            <li key={l.id}>
+            <li key={l.key}>
               <a
                 href={`#${l.id}`}
                 className={`relative whitespace-nowrap text-[15px] transition-colors hover:text-white ${
@@ -84,10 +79,10 @@ export default function Navbar() {
         </button>
       </nav>
 
-      <div className={`overflow-hidden transition-[max-height] duration-300 xl:hidden ${open ? "max-h-96" : "max-h-0"}`}>
+      <div className={`overflow-hidden transition-[max-height] duration-300 xl:hidden ${open ? "max-h-[32rem]" : "max-h-0"}`}>
         <ul className="mx-5 mt-3 flex flex-col gap-1 pb-4">
           {links.map((l) => (
-            <li key={l.id}>
+            <li key={l.key}>
               <a
                 href={`#${l.id}`}
                 onClick={() => setOpen(false)}

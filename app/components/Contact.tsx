@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, type FormEvent } from "react";
@@ -8,14 +7,15 @@ import {
   Phone,
   Mail,
   MapPin,
+  type LucideIcon,
 } from "lucide-react";
 import { SectionLabel } from "./ui";
+import { site } from "@/data";
 
-const info = [
-  { label: "Call us", value: "+1 0000000", Icon: Phone },
-  { label: "Email", value: "info@xyz.com", Icon: Mail },
-  { label: "Office", value: "221 Market Street, USA", Icon: MapPin },
-];
+const data = site.contact;
+const form = data.form;
+
+const icons: Record<string, LucideIcon> = { Phone, Mail, MapPin };
 
 const fieldCls =
   "w-full rounded-xl border border-white/10 bg-ink/60 px-4 py-3.5 text-white placeholder:text-slate-500 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30";
@@ -40,22 +40,23 @@ export default function Contact() {
 
         {/* Contact Information */}
         <div>
-          <SectionLabel>Contact Us</SectionLabel>
+          <SectionLabel>{data.badge}</SectionLabel>
 
           <h2 className="font-display text-4xl leading-tight font-bold tracking-tight text-white sm:text-5xl">
-            Let’s build something{" "}
-            <span className="text-gradient">remarkable</span>
+            {data.titlePrefix}{" "}
+            <span className="text-gradient">{data.titleHighlight}</span>
           </h2>
 
           <p className="mt-6 max-w-md text-lg leading-relaxed text-slate-400">
-            Tell us about your project. A solutions architect will get back
-            to you within one business day.
+            {data.description}
           </p>
 
           <ul className="mt-12 space-y-7">
-            {info.map(({ label, value, Icon }) => (
+            {data.info.map(({ id, icon, label, value, href }) => {
+              const Icon = icons[icon] ?? Phone;
+              return (
               <li
-                key={label}
+                key={id}
                 className="flex items-center gap-5"
               >
                 {/* Icon */}
@@ -71,12 +72,17 @@ export default function Contact() {
                   <p className="text-sm font-medium tracking-wide text-slate-500">
                     {label}
                   </p>
-                  <p className="break-words font-semibold text-white">
-                    {value}
-                  </p>
+                  {href ? (
+                    <a href={href} className="break-words font-semibold text-white transition hover:text-brand-2">
+                      {value}
+                    </a>
+                  ) : (
+                    <p className="break-words font-semibold text-white">{value}</p>
+                  )}
                 </div>
               </li>
-            ))}
+              );
+            })}
           </ul>
         </div>
 
@@ -88,43 +94,43 @@ export default function Contact() {
           <div className="grid gap-6 sm:grid-cols-2">
             <label className="block">
               <span className="mb-2 block text-sm text-slate-300">
-                Full name
+                {form.nameLabel}
               </span>
               <input
                 required
                 name="name"
                 className={fieldCls}
-                placeholder="John Doe"
+                placeholder={form.namePlaceholder}
               />
             </label>
 
             <label className="block">
               <span className="mb-2 block text-sm text-slate-300">
-                Work email
+                {form.emailLabel}
               </span>
               <input
                 required
                 type="email"
                 name="email"
                 className={fieldCls}
-                placeholder="info@xyz.com"
+                placeholder={form.emailPlaceholder}
               />
             </label>
 
             <label className="block">
               <span className="mb-2 block text-sm text-slate-300">
-                Company
+                {form.companyLabel}
               </span>
               <input
                 name="company"
                 className={fieldCls}
-                placeholder="Acme Inc."
+                placeholder={form.companyPlaceholder}
               />
             </label>
 
             <label className="block">
               <span className="mb-2 block text-sm text-slate-300">
-                Service
+                {form.serviceLabel}
               </span>
               <select
                 name="service"
@@ -132,27 +138,24 @@ export default function Contact() {
                 className={fieldCls}
               >
                 <option value="" disabled>
-                  Select a service
+                  {form.servicePlaceholder}
                 </option>
-                <option>Cloud Infrastructure</option>
-                <option>Custom Software</option>
-                <option>Cybersecurity</option>
-                <option>DevOps & Automation</option>
-                <option>Data & AI</option>
-                <option>Managed IT Support</option>
+                {form.serviceOptions.map((o) => (
+                  <option key={o}>{o}</option>
+                ))}
               </select>
             </label>
 
             <label className="block sm:col-span-2">
               <span className="mb-2 block text-sm text-slate-300">
-                Project details
+                {form.messageLabel}
               </span>
               <textarea
                 required
                 name="message"
                 rows={5}
                 className={fieldCls}
-                placeholder="Tell us about your goals, timeline and budget…"
+                placeholder={form.messagePlaceholder}
               />
             </label>
           </div>
@@ -161,7 +164,7 @@ export default function Contact() {
             type="submit"
             className="group mt-7 inline-flex w-full items-center justify-center gap-3 rounded-full bg-brand px-8 py-4 font-semibold text-white shadow-xl shadow-brand/30 transition hover:bg-brand-2 sm:w-auto"
           >
-            Send Message
+            {form.submitLabel}
             <ArrowRight
               size={18}
               className="transition-transform group-hover:translate-x-1"
@@ -174,7 +177,7 @@ export default function Contact() {
               role="status"
             >
               <Check size={18} />
-              Thanks! We’ll be in touch within one business day.
+              {form.successMessage}
             </p>
           )}
         </form>

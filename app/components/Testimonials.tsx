@@ -3,48 +3,12 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { ArrowIcon, SectionLabel } from "./ui";
+import { site } from "@/data";
 
-const INTERVAL = 5000;
+const data = site.testimonial;
+const stories = data.stories;
+const INTERVAL = data.autoplayMs;
 
-const stories = [
-  {
-    id: "1494790108377-be9c29b29330",
-    metric: "38% lower cloud costs",
-    quote: "Nexus moved our whole platform to AWS in six weeks — with zero downtime and a bill that finally makes sense.",
-    name: "Sarah Mitchell",
-    company: "FinPulse",
-  },
-  {
-    id: "1500648767791-00dcc994a43e",
-    metric: "SOC 2 passed on the first attempt",
-    quote: "Their security team found issues three previous audits had missed. Compliance went from scary to routine.",
-    name: "James Okafor",
-    company: "Brightline Health",
-  },
-  {
-    id: "1544005313-94ddf0286df2",
-    metric: "3× faster release cycles",
-    quote: "They feel like our own engineering team. Weekly demos, honest estimates and a product our customers love.",
-    name: "Priya Sharma",
-    company: "Cartly",
-  },
-  {
-    id: "1560250097-0b93528c311a",
-    metric: "99.99% uptime, 12 months running",
-    quote: "We used to dread Black Friday. Now we watch the dashboards and drink coffee while traffic triples.",
-    name: "Marcus Lee",
-    company: "Northwind Retail",
-  },
-  {
-    id: "1580489944761-15a19d654956",
-    metric: "40 hours saved every week",
-    quote: "Automating our reporting pipeline gave the ops team their Fridays back. Best investment we made this year.",
-    name: "Elena Rossi",
-    company: "Orbital Logistics",
-  },
-];
-
-const img = (id: string, w: number) => `https://images.unsplash.com/photo-${id}?w=${w}&q=75&auto=format&fit=crop`;
 
 export default function Testimonials() {
   const [active, setActive] = useState(0);
@@ -75,7 +39,7 @@ export default function Testimonials() {
         className={`group relative shrink-0 animate-[thumb-in_0.6s_cubic-bezier(0.2,0.7,0.2,1)_both] overflow-hidden rounded-[1.4rem] bg-white p-1.5 shadow-xl shadow-indigo-900/10 transition hover:-translate-y-1 ${className}`}
       >
         <span className="relative block h-full w-full overflow-hidden rounded-[1rem]">
-          <Image src={img(t.id, 240)} alt="" fill sizes="96px" className="object-cover transition duration-500 group-hover:scale-110" />
+          <Image src={t.image} alt="" fill sizes="96px" className="object-cover transition duration-500 group-hover:scale-110" />
         </span>
       </button>
     );
@@ -83,7 +47,8 @@ export default function Testimonials() {
 
   return (
     <section
-      className="relative isolate overflow-hidden bg-mist py-10 text-slate-900 lg:py-10"
+      id="testimonials"
+      className="relative isolate scroll-mt-20 overflow-hidden bg-mist py-10 text-slate-900 lg:py-10"
       aria-roledescription="carousel"
       aria-label="Client stories"
     >
@@ -95,9 +60,9 @@ export default function Testimonials() {
 
       <div className="mx-auto max-w-7xl px-5 ">
         <div className="mx-auto max-w-2xl text-center">
-          <SectionLabel light>Client Stories</SectionLabel>
+          <SectionLabel light>{data.badge}</SectionLabel>
           <h2 className="font-display text-4xl leading-tight font-bold tracking-tight text-navy sm:text-5xl">
-            Real clients. <span className="text-brand">Real results.</span>
+            {data.titlePrefix} <span className="text-brand">{data.titleHighlight}</span>
           </h2>
         </div>
 
@@ -135,7 +100,7 @@ export default function Testimonials() {
 
               <div className="relative min-h-80 overflow-hidden rounded-[1.6rem]">
                 <Image
-                  src={img(s.id, 800)}
+                  src={s.image}
                   alt={`${s.name}, ${s.company}`}
                   fill
                   sizes="(min-width:768px) 380px, 100vw"
