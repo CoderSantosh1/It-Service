@@ -4,18 +4,13 @@ import { useState, type FormEvent } from "react";
 import {
   ArrowRight,
   Check,
-  Phone,
-  Mail,
-  MapPin,
-  type LucideIcon,
 } from "lucide-react";
 import { SectionLabel } from "./ui";
+import { getIcon } from "./icons";
 import { site } from "@/data";
 
 const data = site.contact;
 const form = data.form;
-
-const icons: Record<string, LucideIcon> = { Phone, Mail, MapPin };
 
 const fieldCls =
   "w-full rounded-xl border border-white/10 bg-ink/60 px-4 py-3.5 text-white placeholder:text-slate-500 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30";
@@ -53,7 +48,7 @@ export default function Contact() {
 
           <ul className="mt-12 space-y-7">
             {data.info.map(({ id, icon, label, value, href }) => {
-              const Icon = icons[icon] ?? Phone;
+              const Icon = getIcon(icon);
               return (
               <li
                 key={id}

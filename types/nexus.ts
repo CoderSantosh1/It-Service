@@ -78,28 +78,31 @@ export interface AboutData extends SectionHeading {
 
 export interface ServiceItem {
   id: string;
-  /** One of: cloud, code, shield, server, chart, headset. */
+  /** A lucide icon name listed in app/components/icons.ts, for example "Cloud". */
   icon: string;
   title: string;
   description: string;
+  image: ImageAsset;
   href: string;
-  /** Glow colour of the card. */
-  accent: string;
-  /** One value per entry in chartLabels. */
-  chartData: number[];
-  /** Text after the value in the chart's hover readout, for example "% migrated". */
-  chartUnit: string;
 }
 
 export interface ServicesData extends SectionHeading {
-  chartLabels: string[];
+  description: string;
   items: ServiceItem[];
+}
+
+export interface IconTextItem extends TextItem {
+  /** A lucide icon name listed in app/components/icons.ts. */
+  icon: string;
 }
 
 export interface WhyChooseData extends SectionHeading {
   description: string;
-  features: TextItem[];
+  cta: Cta;
+  features: IconTextItem[];
   image: ImageAsset;
+  skillsTitle: string;
+  /** Percent scores, 0 to 100. */
   skills: { id: string; label: string; value: number }[];
   experience: { value: string; label: string };
 }
@@ -146,7 +149,7 @@ export interface CtaData {
 
 export interface ContactInfo {
   id: string;
-  /** One of: Phone, Mail, MapPin. */
+  /** A lucide icon name listed in app/components/icons.ts, for example "Phone". */
   icon: string;
   label: string;
   value: string;
